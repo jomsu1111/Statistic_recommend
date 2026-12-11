@@ -1,0 +1,29 @@
+[project]
+name = "statrec"
+version = "0.2.0"
+description = "오답 이력과 학생 수준으로 통계학 문제를 추천하는 시스템 (GPT 문제 분류 + 임베딩 검색 + 베이지안 난이도 맞춤)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.0",
+    "openai>=2.15.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.0",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.0",
+    "streamlit>=1.67.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7.1.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

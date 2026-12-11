@@ -1,0 +1,25 @@
+# 화면에 학생 정보와 학원 문제가 나오므로 이 컴퓨터에서만 접속되게 합니다.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+# 공개 배포로 이어지는 Deploy 버튼을 숨깁니다.
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#4337E6"
+backgroundColor = "#F4F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0E1222"
+borderColor = "#E3E6EE"
+baseRadius = "12px"
+
+[theme.sidebar]
+backgroundColor = "#0E1222"
+secondaryBackgroundColor = "#1C2140"
+textColor = "#F4F6FB"
+borderColor = "#2A3050"

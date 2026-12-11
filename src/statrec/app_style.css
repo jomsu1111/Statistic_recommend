@@ -1,0 +1,79 @@
+/* 색: 잉크 #0E1222, 남색 #4337E6, 노랑 #FFE14D, 바탕 #F4F6FB, 선 #E3E6EE, 회색 글자 #5B6072 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+
+.stApp, .stApp input, .stApp button, .stApp textarea, .stApp p, .stApp label {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.stMainBlockContainer { max-width: 1080px; padding-top: 2.5rem; padding-bottom: 5rem; }
+[data-testid="stHeader"] { background: transparent; }
+
+/* 왼쪽 메뉴 */
+.brand { font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #FFFFFF; margin: 0 0 0.5rem; }
+.level-card { margin: 0.75rem 0 0.5rem; padding: 1.1rem 1.15rem; border-radius: 16px; background: #4337E6; color: #FFFFFF; }
+.level-title { font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.level-badge { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 999px; background: #FFE14D; color: #0E1222; }
+.level-value { font-size: 3rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.level-value small { font-size: 1.05rem; font-weight: 600; margin-left: 0.3rem; opacity: 0.8; letter-spacing: 0; }
+.level-note { font-size: 0.75rem; opacity: 0.8; }
+.level-rows { margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.25); display: flex; flex-direction: column; gap: 0.45rem; }
+.level-rows dt { font-size: 0.72rem; opacity: 0.75; }
+.level-rows dd { margin: 0; font-size: 0.85rem; font-weight: 600; }
+
+/* 맨 위 안내 */
+.hero { background: #0E1222; color: #FFFFFF; border-radius: 24px; padding: 2.25rem 2.5rem; margin-bottom: 0.5rem; }
+.hero h1 { color: #FFFFFF; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; margin: 0.85rem 0 0.7rem; padding: 0; }
+.hero p { color: #C9CDDB; font-size: 1rem; margin: 0; max-width: 40rem; }
+.hero-pill { display: inline-block; background: #FFE14D; color: #0E1222; font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 10px 10px 10px 2px; }
+
+/* 탭 */
+.stTabs [data-baseweb="tab-list"] { gap: 0.4rem; }
+.stTabs [data-baseweb="tab"] { height: 2.6rem; padding: 0 1.1rem; border-radius: 999px; }
+.stTabs [data-baseweb="tab"] p { font-size: 0.98rem; font-weight: 600; }
+.stTabs [aria-selected="true"] { background: #E9E7FD; }
+.stTabs [aria-selected="true"] p { color: #4337E6; }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
+
+/* 버튼 */
+.st-key-run_recommend button { background: #FFE14D; border: none; color: #0E1222; border-radius: 14px; padding: 0.7rem 1.6rem; }
+.st-key-run_recommend button:hover { background: #F5D426; color: #0E1222; }
+.st-key-run_recommend button p { font-size: 1.05rem; font-weight: 700; }
+[data-testid="stFormSubmitButton"] button { background: #4337E6; border: none; color: #FFFFFF; border-radius: 12px; }
+[data-testid="stFormSubmitButton"] button:hover { background: #3429C4; color: #FFFFFF; }
+[data-testid="stFormSubmitButton"] button p { font-weight: 700; }
+[data-testid="stForm"] { border: none; padding: 0; }
+
+/* 카드 */
+[class*="st-key-card_"] { background: #FFFFFF; border-radius: 18px; padding: 1.25rem; }
+.section-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin: 1.5rem 0 0.25rem; padding: 0; color: #0E1222; }
+.empty-card { background: #FFFFFF; border: 1px dashed #C9CDDB; border-radius: 16px; padding: 2rem; text-align: center; color: #5B6072; margin-top: 0.5rem; }
+.problem-title { font-size: 0.95rem; font-weight: 700; color: #0E1222; margin-bottom: 0.5rem; }
+.problem-message { font-size: 0.9rem; color: #5B6072; margin: 0.25rem 0 0.75rem; }
+
+/* 취약 주제 제목 */
+.topic-head { margin: 2rem 0 0.75rem; }
+.topic-head h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: #0E1222; margin: 0.5rem 0 0.25rem; padding: 0; }
+.topic-head p { font-size: 0.95rem; color: #5B6072; margin: 0; max-width: 46rem; }
+.topic-pill { display: inline-block; background: #E9E7FD; color: #4337E6; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px; }
+
+/* 난이도 막대 */
+.gauge { position: relative; height: 4.6rem; margin: 0.25rem 2.5rem 0.25rem; }
+.gauge-track { position: absolute; top: 2.2rem; left: 0; right: 0; height: 8px; border-radius: 999px; background: #E3E6EE; }
+.gauge-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: #B7B1F6; }
+.gauge-target, .gauge-problem { position: absolute; transform: translate(-50%, -50%); top: 50%; border-radius: 50%; }
+.gauge-target { width: 16px; height: 16px; background: #4337E6; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1px #4337E6; }
+.gauge-problem { width: 14px; height: 14px; background: #FFE14D; border: 2px solid #0E1222; box-sizing: border-box; border-radius: 3px; }
+.gauge-label { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 0.78rem; font-weight: 700; }
+.gauge-label-top { top: 0.55rem; color: #4337E6; }
+.gauge-label-bottom { top: 3.1rem; color: #0E1222; }
+
+/* 기록 목록 */
+.log-list { background: #FFFFFF; border: 1px solid #E3E6EE; border-radius: 16px; overflow: hidden; margin: 0.5rem 0 0.75rem; }
+.log-row { display: grid; grid-template-columns: 2rem 6.5rem 1fr; align-items: center; gap: 0.85rem; padding: 0.75rem 1rem; border-top: 1px solid #EEF0F5; }
+.log-row:first-child { border-top: none; }
+.chip { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 8px; font-weight: 800; font-size: 0.85rem; }
+.chip-wrong { background: #FFE9E7; color: #C92A2A; }
+.chip-right { background: #E3F6E8; color: #1B7F3B; }
+.log-where { font-size: 0.9rem; font-weight: 700; color: #0E1222; display: flex; flex-direction: column; }
+.log-where small { font-size: 0.72rem; font-weight: 500; color: #5B6072; }
+.log-reason { font-size: 0.9rem; color: #2B3040; min-width: 0; overflow-wrap: anywhere; }
+.log-reason em { font-style: normal; color: #8A90A2; }

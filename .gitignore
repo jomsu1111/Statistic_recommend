@@ -1,0 +1,30 @@
+# 보안 파일 (절대 금지)
+config.py
+
+# 파이썬 실행 결과물 및 캐시
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 운영체제 생성 파일
+.DS_Store
+Thumbs.db
+
+# 가상환경 (사용 중이라면)
+venv/
+.venv/
+
+# 실제 학생·학원 문제 데이터와 내부 문서 (공개 금지)
+private/
+
+# 웹 데모에서 입력한 오답 기록
+web_student_logs.csv
+
+# 편집기·도구 임시 파일
+~$*
+.Rhistory
+.env
+.claude/
+.vscode/
+.pytest_cache/
+.coverage
