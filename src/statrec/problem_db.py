@@ -69,16 +69,27 @@ CSV_HEADER = [
 ]
 
 
-def parse_args() -> argparse.Namespace:
-    """명령줄 인자를 읽습니다."""
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """명령줄 인자를 읽습니다.
+
+    ``--limit``으로 일부만 돌리는 시험 실행은, 출력 경로를 직접 주지 않으면 ``*_trial`` 파일에 씁니다.
+    전체 문제 DB(``multilabel_results.csv``, ``sample_embeddings.json``)를 일부 결과로 덮어쓰지 않기 위해서입니다.
+    """
     parser = argparse.ArgumentParser(description="문제 이미지 강의 분류 + 난이도 추정 + 임베딩 추출")
     parser.add_argument("--image-dir", default=str(paths.TEST_PROBLEMS_DIR))
     parser.add_argument("--gt-file", default=str(paths.GROUND_TRUTH_CSV))
-    parser.add_argument("--output-csv", default=str(paths.MULTILABEL_CSV))
-    parser.add_argument("--output-json", default=str(paths.SAMPLE_EMBEDDINGS_JSON))
-    parser.add_argument("--limit", type=int, default=None, help="앞에서부터 N개만 처리 (테스트용)")
+    parser.add_argument("--output-csv", default=None,
+                        help=f"기본 {paths.MULTILABEL_CSV.name} (--limit이면 *_trial)")
+    parser.add_argument("--output-json", default=None,
+                        help=f"기본 {paths.SAMPLE_EMBEDDINGS_JSON.name} (--limit이면 *_trial)")
+    parser.add_argument("--limit", type=int, default=None, help="앞에서부터 N개만 처리 (시험용, 결과는 *_trial 파일)")
     parser.add_argument("--workers", type=int, default=6, help="동시에 보낼 API 요청 수")
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    trial = args.limit is not None
+    for name, default in [("output_csv", paths.MULTILABEL_CSV), ("output_json", paths.SAMPLE_EMBEDDINGS_JSON)]:
+        if getattr(args, name) is None:
+            setattr(args, name, str(paths.trial_path(default) if trial else default))
+    return args
 
 
 def classify_image(image_path: str, prompt: str = CLASSIFY_PROMPT) -> dict[str, Any]:

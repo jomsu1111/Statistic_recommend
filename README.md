@@ -178,12 +178,12 @@ uv run python -m statrec.recommender --student 학생A --top-k 3
 | 웹 데모 | `uv run streamlit run streamlit_app.py` | 추천 버튼마다 |
 | 추천 (CLI) | `uv run python -m statrec.recommender --student 학생A` | 주제 분석 1회 + 주제별 임베딩 |
 | 새 학생 가정 (콜드 스타트) | `uv run python -m statrec.recommender --student 학생A --new-student` | 위와 같음 |
-| 문제 분류 시험 (3문제) | `uv run python -m statrec.problem_db --limit 3 --output-csv /tmp/ml.csv --output-json /tmp/emb.json` | 문제당 2회 |
+| 문제 분류 시험 (3문제) | `uv run python -m statrec.problem_db --limit 3` | 문제당 2회 |
 | 예시 데이터 다시 만들기 | `uv run python examples/build_examples.py` | 없음 |
 
 모든 명령은 `--help`로 옵션을 볼 수 있습니다.
 
-> `problem_db`와 `evaluation.student_level`은 기본값으로 데이터 폴더의 결과 파일(`multilabel_results.csv`, `student_level_predictions.csv` 등)을 **덮어씁니다**. 시험 삼아 돌릴 때는 위처럼 `--output-*` 옵션으로 다른 경로를 주세요.
+일부만 돌리는 시험 실행(`problem_db --limit`, `evaluation.student_level --dry-run`·`--max-students`)은 결과를 `*_trial` 파일(예: `multilabel_results_trial.csv`)에 써서, 추천이 읽는 기존 결과 파일을 덮어쓰지 않습니다. 옵션 없이 전체를 돌리면 기존 결과 파일을 새로 씁니다.
 
 학생 수준 사전값(`statrec.evaluation.student_level`)과 검증 스크립트(`cold_start`, `sigma`, `level_update`, `school_label`)는 실제 학생 프로필·점수 데이터가 있어야 돌아가거나 의미 있는 값이 나옵니다. 예시 데이터에는 학생 프로필 파일이 없습니다.
 
@@ -205,24 +205,26 @@ uv run pytest --cov=statrec --cov-report=term
 |---|---|
 | `tests/test_difficulty_scoring.py` | σ, 난이도 적합도, 단원·주제 후보 선택, 학생별 기록 분리, O/X 갱신 |
 | `tests/test_app.py` | 웹 화면 흐름: 결과 입력 → 수준 반영 → 추천 표시 → 기록 삭제 → 학생 전환 (추천 함수는 가짜) |
-| `tests/test_foundation.py` | API 키 지연 로딩, 강의 번호·이름 통일, 퀴즈 점수 읽기 규칙, 경로, 데이터 폴더 선택 |
+| `tests/test_foundation.py` | API 키 지연 로딩, 강의 번호·이름 통일, 퀴즈 점수 읽기 규칙, 경로, 데이터 폴더 선택, 시험 실행이 결과 파일을 덮어쓰지 않음 |
 | `tests/test_code_quality.py` | 모든 함수의 docstring·타입 힌트, `sys.path`·`os.chdir` 금지 |
 
 ### 현재 결과 (2026-12-11)
 
-**21개 모두 통과, 전체 커버리지 32%.**
+**22개 모두 통과, 전체 커버리지 39%.**
 
 | 모듈 | 커버리지 | 비고 |
 |---|---|---|
 | `app.py` | 93% | |
 | `paths.py` | 94% | |
-| `lectures.py` | 89% | |
+| `lectures.py` | 100% | |
 | `level.py` | 87% | |
 | `data_io.py` | 83% | |
 | `scoring.py` | 81% | |
 | `llm.py` | 60% | 실제 API 호출 부분 제외 |
 | `recommender.py` | 15% | API를 부르는 `recommend()`·CLI는 테스트하지 않음 |
-| `problem_db.py`, `evaluation/*` | 0% | API 또는 실제 학생 데이터가 필요한 일회성 분석 스크립트 |
+| `problem_db.py` | 35% | 명령줄 인자 처리만. 이미지 분류는 API가 필요 |
+| `evaluation/student_level.py` | 18% | 명령줄 인자 처리만 |
+| `evaluation/` 나머지 | 0~26% | 실제 학생 데이터가 필요한 일회성 분석 스크립트 |
 
 점수 계산과 학생 수준 계산(추천의 핵심 로직)은 테스트로 덮여 있습니다. API를 부르는 부분은 리팩터링 때 가짜 클라이언트로 전후 출력을 비교해 확인했지만, 그 비교는 아직 테스트로 남아 있지 않습니다.
 

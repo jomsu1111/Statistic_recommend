@@ -28,3 +28,6 @@ web_student_logs.csv
 .vscode/
 .pytest_cache/
 .coverage
+
+# 시험 실행 결과 (problem_db --limit, student_level --dry-run·--max-students)
+*_trial.*

@@ -96,3 +96,24 @@ def test_data_root_prefers_private(tmp_path: Path) -> None:
     (tmp_path / "private").mkdir()
     assert data_root() == "private"
     assert data_root(STATREC_DATA=str(tmp_path / "custom")) == "custom"
+
+
+def test_trial_runs_do_not_overwrite_results() -> None:
+    """일부만 돌리는 시험 실행은 기본 결과 파일이 아닌 *_trial 파일에 씁니다. 경로를 직접 주면 그 경로를 씁니다."""
+    from statrec import problem_db
+    from statrec.evaluation import student_level
+
+    full = problem_db.parse_args([])
+    assert (full.output_csv, full.output_json) == (str(paths.MULTILABEL_CSV), str(paths.SAMPLE_EMBEDDINGS_JSON))
+    trial = problem_db.parse_args(["--limit", "3"])
+    assert trial.output_csv == str(paths.trial_path(paths.MULTILABEL_CSV))
+    assert trial.output_json.endswith("sample_embeddings_trial.json")
+    assert problem_db.parse_args(["--limit", "3", "--output-csv", "x.csv"]).output_csv == "x.csv"
+
+    assert student_level.parse_args([]).output_pred_csv == str(paths.PREDICTIONS_CSV)
+    assert student_level.parse_args(["--calibrate-only"]).output_pred_csv == str(paths.PREDICTIONS_CSV)
+    for argv in (["--dry-run"], ["--max-students", "5"]):
+        args = student_level.parse_args(argv)
+        outputs = [args.output_pred_csv, args.output_summary_json, args.output_input_json, args.output_group_csv]
+        assert all(Path(o).stem.endswith("_trial") for o in outputs), argv
+    assert student_level.parse_args(["--dry-run", "--output-pred-csv", "p.csv"]).output_pred_csv == "p.csv"

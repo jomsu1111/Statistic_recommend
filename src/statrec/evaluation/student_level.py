@@ -26,8 +26,20 @@ LEVEL_TO_ORDINAL = {"하": 1, "중하": 2, "중": 3, "중상": 4, "상": 5}
 PROFILE_COURSE_Q_BASE = "다음 중 수강하신 과목이 있다면 모두 선택해주세요. 만약 수강하신 과목이 없다면 다음 질문으로 넘어가 주세요."
 
 
-def parse_args() -> argparse.Namespace:
-    """명령줄 인자를 읽습니다. 기본 경로는 모두 student_level_eval/ 폴더입니다."""
+OUTPUT_DEFAULTS = {
+    "output_pred_csv": paths.PREDICTIONS_CSV,
+    "output_summary_json": paths.STUDENT_LEVEL_SUMMARY_JSON,
+    "output_input_json": paths.INPUT_PAYLOADS_JSON,
+    "output_group_csv": paths.SCHOOL_LABEL_GROUP_CSV,
+}
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """명령줄 인자를 읽습니다. 기본 경로는 모두 student_level_eval/ 폴더입니다.
+
+    ``--dry-run``이나 ``--max-students``로 돌리는 시험 실행은, 출력 경로를 직접 주지 않으면 ``*_trial`` 파일에 씁니다.
+    추천이 읽는 ``student_level_predictions.csv``를 시험 결과로 덮어쓰지 않기 위해서입니다.
+    """
     parser = argparse.ArgumentParser(
         description="학생 프로필(xlsx) 기반 LLM 점수 예측 + stat_score.xlsx 실제 점수 비교"
     )
@@ -40,11 +52,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=6, help="동시에 보낼 LLM 요청 수")
     parser.add_argument("--calibrate-only", action="store_true",
                         help="LLM 호출 없이, 기존 예측 CSV에 보정 점수(calibrated_score)만 다시 계산")
-    parser.add_argument("--output-pred-csv", default=str(paths.PREDICTIONS_CSV))
-    parser.add_argument("--output-summary-json", default=str(paths.STUDENT_LEVEL_SUMMARY_JSON))
-    parser.add_argument("--output-input-json", default=str(paths.INPUT_PAYLOADS_JSON))
-    parser.add_argument("--output-group-csv", default=str(paths.SCHOOL_LABEL_GROUP_CSV))
-    return parser.parse_args()
+    for name, default in OUTPUT_DEFAULTS.items():
+        parser.add_argument("--" + name.replace("_", "-"), default=None,
+                            help=f"기본 {default.name} (--dry-run·--max-students면 *_trial)")
+    args = parser.parse_args(argv)
+    trial = (args.dry_run or args.max_students is not None) and not args.calibrate_only
+    for name, default in OUTPUT_DEFAULTS.items():
+        if getattr(args, name) is None:
+            setattr(args, name, str(paths.trial_path(default) if trial else default))
+    return args
 
 
 def birth_to_yymmdd(value: Any) -> str:

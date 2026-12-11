@@ -59,5 +59,11 @@ EDA_DIR = DATA_ROOT / "eda"
 EMBEDDING_EVAL_CSV = EDA_DIR / "embedding_eval_summary.csv"
 PCA_PNG = EDA_DIR / "sample_internal_clusters.png"
 
+def trial_path(path: str | os.PathLike) -> Path:
+    """시험 실행 결과를 쓸 경로: 같은 폴더에 이름 끝에 ``_trial``을 붙입니다 (예: ``a.csv`` → ``a_trial.csv``)."""
+    path = Path(path)
+    return path.with_name(f"{path.stem}_trial{path.suffix}")
+
+
 # --- 웹 데모 ---
 APP_STYLE_CSS = Path(__file__).resolve().parent / "app_style.css"
